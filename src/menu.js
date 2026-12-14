@@ -1,4 +1,5 @@
 import { make } from "./make.js";
+import peanut from "./peanut.svg";
 import bread from "./bread.svg";
 import curry from "./curry.svg";
 import rice from "./rice.svg";
@@ -27,19 +28,24 @@ const TINS = [
     picture: rice,
     dishes: [
       { name: "Pea pilau", price: 150, about: "With cumin and clove" },
-      { name: "Lemon rice", price: 140, about: "Contains peanuts" },
+      { name: "Lemon rice", price: 140, warning: "Contains peanuts" },
       { name: "Plain rice", price: 100, about: "Steamed" },
     ],
   },
 ];
 
-const makeDish = ({ name, price, about }) =>
+const makeNote = ({ about, warning }) =>
+  warning
+    ? make("span", { className: "warning" }, make("img", { src: peanut, alt: "" }), warning)
+    : make("span", {}, about);
+
+const makeDish = ({ name, price, ...note }) =>
   make(
     "li",
     {},
     make("strong", {}, name),
     make("span", { className: "price" }, `KSh ${price}`),
-    make("span", {}, about),
+    makeNote(note),
   );
 
 const makeTin = ({ name, picture, dishes }) =>
@@ -57,7 +63,7 @@ export function showMenu(content) {
       "div",
       {},
       make("h1", {}, "Menu"),
-      make("p", {}, "One dish from each tin makes a lunch."),
+      make("p", {}, "Pick one dish from each tin. A lunch costs the three prices added together."),
       make("div", { className: "tins" }, ...TINS.map(makeTin)),
     ),
   );

@@ -15,7 +15,7 @@ export function showHome(content, openMenu) {
         make("h1", {}, "Lunch in three tins"),
         make("p", {}, "Pick a bread, a curry and a rice. We pack one in each tier, and you bring the tin back tomorrow."),
         menuButton,
-        make("p", {}, "Three Tins is a made-up restaurant for practice."),
+        make("p", { className: "made-up" }, "Three Tins is a made-up restaurant for practice."),
       ),
       make("img", { src: lunchTin, alt: "A steel lunch tin with three tiers, a lid and a carrying handle" }),
     ),
