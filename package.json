@@ -2,5 +2,14 @@
   "name": "restaurant-page",
   "version": "1.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "build": "webpack",
+    "dev": "webpack serve"
+  },
+  "devDependencies": {
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.2.1"
+  }
 }

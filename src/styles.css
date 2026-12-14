@@ -13,7 +13,7 @@
 }
 
 html {
-  scrollbar-gutter: stable;
+  overflow-y: scroll;
 }
 
 body {
@@ -29,7 +29,9 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 2rem;
-  padding: 0.75rem clamp(1rem, 5vw, 4rem);
+  padding-block: 0.75rem;
+  /* Lines the name up with the content, which stops growing at 76rem. */
+  padding-inline: calc(max(0px, (100% - 76rem) / 2) + clamp(1rem, 5vw, 4rem));
   background: #ffffff;
   border-bottom: 2px solid var(--ink);
 }
@@ -204,7 +206,36 @@ td {
   text-align: right;
 }
 
+/* The shelf where returned tins wait. One has just been taken away to be washed. */
+.shelf {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  padding: 0 3rem;
+  border-bottom: 1rem solid var(--steel);
+  box-shadow: 0 2px 0 var(--ink), inset 0 -2px 0 var(--ink);
+}
+
+.shelf img {
+  width: 10rem;
+  /* The picture has a little room under the tin. This sets the tin on the shelf. */
+  transform: translateY(4%);
+}
+
+.shelf img:last-child {
+  margin-left: auto;
+}
+
 @media (max-width: 800px) {
+  .shelf {
+    gap: 1rem;
+    padding: 0 0.75rem;
+  }
+
+  .shelf img {
+    width: 27%;
+  }
+
   .home,
   .tins,
   .visit {

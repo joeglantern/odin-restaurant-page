@@ -1,4 +1,5 @@
 import { make } from "./make.js";
+import lunchTin from "./lunch-tin.svg";
 
 const HOURS = [
   ["Monday to Friday", "11:30 to 15:00"],
@@ -32,6 +33,7 @@ export function showContact(content) {
           make("p", {}, "Bringing a tin back? Leave it on the shelf by the door."),
         ),
       ),
+      make("div", { className: "shelf" }, ...[1, 2, 3].map(() => make("img", { src: lunchTin, alt: "" }))),
     ),
   );
 }
